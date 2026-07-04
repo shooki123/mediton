@@ -127,7 +127,7 @@ textarea{
 
 <div class="inputGroup">
 <input type="number" id="temp" placeholder="Temperature">
-<span class="unit">°C</span>
+<span class="unit">Â°C</span>
 </div>
 
 <select id="conscious">
@@ -436,7 +436,7 @@ function createUI(){
     meds.forEach(m=>{
         html+=`
         <div class="medCard">
-            <div class="medName">${m}</div>
+            <div class="medName"><label><input type="checkbox" id="${m}_SELECT"> ${m}</label></div>
             <div class="timing">
                 <label><input type="checkbox" id="${m}_OD"> OD</label>
                 <label><input type="checkbox" id="${m}_BD"> BD</label>
@@ -472,8 +472,10 @@ function saveMeds(){
         if(document.getElementById(`${m}_TDS`).checked) timings.push("TDS");
         if(document.getElementById(`${m}_QDS`).checked) timings.push("QDS");
 
+        let medSelected = document.getElementById(`${m}_SELECT`).checked;
         let doseVal = document.getElementById(`dose_${m}`).value;
-        if(doseVal || timings.length) {
+
+        if(medSelected || doseVal || timings.length) {
             data[m] = {
                 dose: doseVal,
                 timing: timings.join(", ")
@@ -523,7 +525,7 @@ function loadPrescriptions(){
                 if(meds[m].note){
                     html+=`Note: ${meds[m].note}<br>`;
                 }else if(meds[m].dose || meds[m].timing){
-                    html+=`${m} → ${meds[m].dose || "-"} (${meds[m].timing || "-"})<br>`;
+                    html+=`${m} -> ${meds[m].dose || "-"} (${meds[m].timing || "-"})<br>`;
                 }
             }
 
